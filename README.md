@@ -1,5 +1,7 @@
 # Phaser 3D — Experimental 3D extension for Phaser 4
 
+**Live examples gallery:** https://phaserjs.github.io/phas3d/
+
 > [!WARNING]
 > **This project is experimental research code and must not be used in
 > production.**
@@ -72,6 +74,10 @@ This produces `build/phaser.js` (the UMD bundle the sandboxes consume).
 
 A Vite + React + Monaco gallery with ~30 examples covering every
 shipped feature.
+
+**Live build:** https://phaserjs.github.io/phas3d/ — automatically
+deployed from `main` by
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
 ```bash
 cd examples/vite-3d

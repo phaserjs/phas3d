@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import fs from 'node:fs';
 
-const repoRoot = path.resolve(__dirname, '../..');
+const repoRoot = path.resolve(__dirname, '..');
 const phaserBuild = path.join(repoRoot, 'build', 'phaser.js');
 
 //  Vite plugin that pipes the freshly built Phaser UMD bundle under a
@@ -54,7 +54,17 @@ function servePhaserBuildPlugin () {
     };
 }
 
+//  `base` controls the public URL prefix used for every asset path the
+//  build emits. Locally we want `/` so `npm run dev` / `npm run preview`
+//  serve from the host root, but on GitHub Pages the gallery lives under
+//  `https://phaserjs.github.io/phas3d/`, so all `<script src>` / asset
+//  URLs need that prefix. The Pages workflow sets `VITE_BASE=/phas3d/`
+//  before running `vite build` to flip this on without affecting local
+//  iteration.
+const base = process.env.VITE_BASE ?? '/';
+
 export default defineConfig({
+    base,
     plugins: [
         react(),
         servePhaserBuildPlugin()
