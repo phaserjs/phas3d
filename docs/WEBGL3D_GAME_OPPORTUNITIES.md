@@ -1,30 +1,30 @@
-# WEBGL3D: juegos que ya podemos desarrollar
+# WEBGL3D: games we can already build
 
-Este documento resume qué tipos de juegos son realistas con el estado actual
-del renderer `WEBGL3D`, la API 3D y el cargador glTF. No es una lista de deseos:
-parte de lo que ya existe en el código hoy.
+This document summarises what kinds of games are realistic given the current
+state of the `WEBGL3D` renderer, the 3D API and the glTF loader. It is not a
+wishlist: it is grounded in what already exists in the code today.
 
-## Base disponible hoy
+## What is available today
 
-Tenemos una base suficiente para juegos 3D pequeños o medianos con estética
-estilizada y scope controlado:
+We have a solid base for small or medium-sized 3D games with a stylized look
+and a controlled scope:
 
-- Renderer `Phaser.WEBGL3D` sobre WebGL2.
-- Cámara 3D con perspectiva, `lookAt`, fog, frustum culling y helpers
-  `fixed`, `follow`, `orbit`, `firstPerson`.
-- Scene graph con `Object3D`, hijos, pivotes, transforms y `lookAt` para
-  orientar entidades hacia objetivos.
-- Primitivas `cube` y `plane`.
-- Materiales `lit` / `unlit`, texturas, vertex colors, transparencia y alpha
+- `Phaser.WEBGL3D` renderer on top of WebGL2.
+- Perspective 3D camera with `lookAt`, fog, frustum culling and `fixed`,
+  `follow`, `orbit` and `firstPerson` helpers.
+- Scene graph with `Object3D`, children, pivots, transforms and `lookAt` to
+  orient entities towards targets.
+- `cube` and `plane` primitives.
+- `lit` / `unlit` materials, textures, vertex colors, transparency and alpha
   test.
-- Controles visuales opcionales: `vertexSnap` y `affineUV`.
-- Iluminación ambiente, direccional, hasta cuatro point lights y presets
-  `studio`, `moody`, `none`.
-- Loader glTF 2.0 para `.glb` y `.gltf`, con jerarquía de nodos, texturas,
-  samplers, animaciones TRS y skinning.
-- `AnimationMixer3D` con `play`, `stop`, `crossFade` y auto-update.
-- Picking por raycast coarse contra bounding spheres.
-- API de alto nivel:
+- Optional stylization controls: `vertexSnap` and `affineUV`.
+- Ambient, directional and up to four point lights, plus `studio`, `moody`
+  and `none` presets.
+- glTF 2.0 loader for `.glb` and `.gltf`, with node hierarchy, textures,
+  samplers, TRS animations and skinning.
+- `AnimationMixer3D` with `play`, `stop`, `crossFade` and auto-update.
+- Coarse raycast picking against bounding spheres.
+- High-level API:
 
 ```js
 this.load.gltf('hero', 'models/hero.glb');
@@ -46,261 +46,263 @@ this.cameras3d.main.follow(this.hero, {
 });
 ```
 
-## Juegos con encaje fuerte
+## Games with a strong fit
 
-### Horror de exploración
+### Exploration horror
 
-Es un encaje natural porque el género puede apoyarse en cámaras controladas,
-escenas compactas, niebla, interacción con objetos y personajes glTF animados.
+A natural fit because the genre can lean on controlled cameras, compact
+scenes, fog, object interaction and animated glTF characters.
 
-Por qué encaja:
+Why it fits:
 
-- Personajes glTF con skinning y animaciones.
-- Texturas unlit o lit suave.
-- Fog por cámara para ocultar distancia y crear atmósfera.
-- Cámaras fijas, follow u orbit según escena.
-- Escenarios con geometría simple, habitaciones, pasillos y objetos estáticos.
-- Picking para puertas, llaves, notas e inspección de props.
+- glTF characters with skinning and animations.
+- Unlit or softly lit textures.
+- Per-camera fog to hide distance and build atmosphere.
+- Fixed, follow or orbit cameras depending on the scene.
+- Levels built from simple geometry, rooms, corridors and static props.
+- Picking for doors, keys, notes and prop inspection.
 
-Ejemplos posibles:
+Possible examples:
 
-- Horror de exploración con cámara fija o semi-fija.
-- Pasillos laberínticos con enemigos animados.
-- Juego narrativo con personajes estilizados y fondos oscuros.
-- Demo tipo “museo embrujado” con puertas, llaves y enemigos sencillos.
+- Exploration horror with a fixed or semi-fixed camera.
+- Maze-like corridors with animated enemies.
+- Narrative game with stylized characters and dark backgrounds.
+- "Haunted museum" style demo with doors, keys and simple enemies.
 
-Riesgos:
+Risks:
 
-- No hay sombras dinámicas todavía.
-- No hay luces spot, útil para linternas reales.
-- La colisión / navegación 3D todavía debe vivir en gameplay code o en una
-  capa posterior.
+- No dynamic shadows yet.
+- No spot lights, which are useful for real flashlights.
+- 3D collision / navigation still has to live in gameplay code or in a later
+  layer.
 
-### Dungeon crawler en primera persona
+### First-person dungeon crawler
 
-Muy viable si usamos cámara en primera persona o movimiento por celdas.
+Very viable if we use a first-person camera or grid-based movement.
 
-Por qué encaja:
+Why it fits:
 
-- Mundo construido con cubos, planos o glTF modulares.
-- Cámara `firstPerson` o cámara fija por celda.
-- Texturas estilizadas y materiales lit/unlit.
-- Fog y point lights para antorchas o señales visuales.
-- Animaciones de enemigos o props vía glTF.
+- World built from cubes, planes or modular glTF assets.
+- `firstPerson` camera or fixed per-cell camera.
+- Stylized textures and lit/unlit materials.
+- Fog and point lights for torches or visual cues.
+- Enemy or prop animations via glTF.
 
-Ejemplos posibles:
+Possible examples:
 
-- Dungeon crawler grid-based.
-- RPG de mazmorras con combate por turnos.
-- Laberinto con trampas, llaves y enemigos billboard o mesh simple.
-- Aventura de exploración con mapas compactos.
+- Grid-based dungeon crawler.
+- Dungeon RPG with turn-based combat.
+- Maze with traps, keys and billboard or simple-mesh enemies.
+- Exploration adventure with compact maps.
 
-Riesgos:
+Risks:
 
-- No hay sistema de colisión 3D integrado.
-- No hay blending complejo de animación más allá de `AnimationMixer3D`.
+- No integrated 3D collision system.
+- No complex animation blending beyond `AnimationMixer3D`.
 
-### Arcade 3D estilizado
+### Stylized 3D arcade
 
-Encaja bien con escenas pequeñas, objetos simples y cámara controlada.
+A great fit for small scenes, simple objects and a controlled camera.
 
-Por qué encaja:
+Why it fits:
 
-- Cubos y planos son baratos.
-- glTF permite importar naves, coches, enemigos y props.
-- Los point lights y fog bastan para una dirección visual clara.
-- `renderer.stats` ayuda a controlar draw calls.
-- Raycast permite seleccionar, disparar o interactuar de forma simple.
+- Cubes and planes are cheap.
+- glTF lets you import ships, cars, enemies and props.
+- Point lights and fog are enough for a clear visual direction.
+- `renderer.stats` helps keep an eye on draw calls.
+- Raycast lets you select, shoot or interact in simple ways.
 
-Ejemplos posibles:
+Possible examples:
 
-- Shooter on-rails.
-- Arena shooter compacto.
-- Juego de tanques.
-- Mini carreras tipo kart.
-- Space shooter 3D con cámara fija.
+- On-rails shooter.
+- Compact arena shooter.
+- Tank game.
+- Mini kart-style racing.
+- 3D space shooter with a fixed camera.
 
-Riesgos:
+Risks:
 
-- Sin partículas 3D dedicadas aún.
-- Sin instancing real todavía para muchísimos enemigos iguales.
-- Sin postprocesado 3D propio.
+- No dedicated 3D particles yet.
+- No real instancing yet for huge numbers of identical enemies.
+- No dedicated 3D post-processing.
 
-### Plataformas 2.5D / 3D simple
+### 2.5D platformers / simple 3D
 
-Viable si el scope es contenido y el juego no necesita físicas 3D avanzadas.
+Viable if the scope is contained and the game does not need advanced 3D
+physics.
 
-Por qué encaja:
+Why it fits:
 
-- Cámara lateral, follow u isométrica controlada.
-- Personajes rigged en glTF.
-- Escenarios estilizados con iluminación simple.
-- Planos y cubos para prototipos rápidos.
+- Side-on, follow or controlled isometric cameras.
+- Rigged characters in glTF.
+- Stylized levels with simple lighting.
+- Planes and cubes for fast prototyping.
 
-Ejemplos posibles:
+Possible examples:
 
-- Plataformas 2.5D con carril fijo.
-- Runner 3D.
-- Juego de puzzles con bloques.
-- Aventura isométrica.
+- 2.5D platformer on a fixed rail.
+- 3D runner.
+- Puzzle game with blocks.
+- Isometric adventure.
 
-Riesgos:
+Risks:
 
-- El mayor trabajo pendiente sería física / colisiones / grounding.
-- Sin sombras, los saltos pueden necesitar ayudas visuales: blob shadow,
-  decals falsos o planos transparentes.
+- The main pending work would be physics / collisions / grounding.
+- Without shadows, jumps may need visual aids: blob shadow, fake decals or
+  transparent planes.
 
-### Visual novels y aventuras con personajes 3D
+### Visual novels and adventures with 3D characters
 
-Muy buen encaje si el 3D se usa para personajes, props y escenarios compactos.
+A great fit when 3D is used for characters, props and compact scenes.
 
-Por qué encaja:
+Why it fits:
 
-- Modelos glTF animados.
-- Material unlit para mantener look de autor.
-- Cámara y luz simples.
-- Escenas pequeñas con pocas entidades.
-- Picking para conversaciones, objetos inspeccionables y rutas.
+- Animated glTF models.
+- Unlit material to keep an authored look.
+- Simple cameras and lighting.
+- Small scenes with few entities.
+- Picking for conversations, inspectable objects and branching paths.
 
-Ejemplos posibles:
+Possible examples:
 
-- Visual novel con personajes 3D.
-- Aventura point-and-click con habitaciones 3D.
-- Diálogos con acting básico, idle loops y cambios de pose.
-- “Character viewer” o juego narrativo episódico.
+- Visual novel with 3D characters.
+- Point-and-click adventure with 3D rooms.
+- Dialogues with basic acting, idle loops and pose changes.
+- "Character viewer" or episodic narrative game.
 
-Riesgos:
+Risks:
 
-- No hay blend trees ni sistema facial.
-- Los materiales son simples: conviene bakear el look en textura.
+- No blend trees or facial system.
+- Materials are simple: it is best to bake the look into the texture.
 
-## Juegos posibles con cuidado
+## Games possible with care
 
-### RPG 3D compacto
+### Compact 3D RPG
 
-Viable para mapas pequeños, combates simples y estética estilizada.
+Viable for small maps, simple combat and a stylized look.
 
-Buen scope:
+Good scope:
 
-- Ciudades o mazmorras pequeñas.
-- Personajes con pocas animaciones.
-- Combate por turnos o action RPG muy simple.
-- UI separada fuera del renderer 3D si hace falta.
+- Small towns or dungeons.
+- Characters with few animations.
+- Turn-based combat or a very simple action RPG.
+- UI kept separate from the 3D renderer if needed.
 
-Lo que faltaría para un RPG grande:
+What would be missing for a large RPG:
 
-- Streaming / gestión de mapas grandes.
-- Sistemas de navegación.
-- Colisiones y triggers 3D oficiales.
-- Más tooling para entidades.
+- Streaming / large-map management.
+- Navigation systems.
+- Official 3D collisions and triggers.
+- More tooling for entities.
 
-### Tactics / estrategia isométrica
+### Tactics / isometric strategy
 
-Viable si el tablero es pequeño y la lógica es grid-based.
+Viable if the board is small and the logic is grid-based.
 
-Buen scope:
+Good scope:
 
-- Tableros tipo ajedrez o tactical RPG.
-- Unidades estilizadas con animaciones cortas.
-- Cámara isométrica o perspectiva fija.
-- Efectos simples con geometría o sprites planos.
-- Picking para seleccionar unidades y casillas.
+- Chess-like or tactical RPG boards.
+- Stylized units with short animations.
+- Isometric or fixed perspective camera.
+- Simple effects using geometry or flat sprites.
+- Picking for selecting units and tiles.
 
-Limitaciones:
+Limitations:
 
-- Muchas unidades animadas pueden exigir optimización.
-- Falta raycast por triángulo o casilla para tableros complejos.
+- Many animated units can require optimisation.
+- No per-triangle or per-tile raycast yet for complex boards.
 
-### Simuladores pequeños
+### Small simulators
 
-Viable para experiencias toy-like o prototipos visuales.
+Viable for toy-like experiences or visual prototypes.
 
-Ejemplos:
+Examples:
 
-- Dioramas interactivos.
-- Editor de habitaciones estilizadas.
-- Simulador de tienda pequeño.
-- Garaje / showroom de vehículos.
+- Interactive dioramas.
+- Stylized room editor.
+- Small shop simulator.
+- Vehicle garage / showroom.
 
-Limitaciones:
+Limitations:
 
-- Sin PBR real, reflejos, sombras ni materiales complejos.
-- Conviene apostar por una dirección artística estilizada, no realista.
+- No real PBR, reflections, shadows or complex materials.
+- It is best to commit to a stylized art direction rather than a realistic
+  one.
 
-## Juegos que todavía no deberíamos prometer
+## Games we should not promise yet
 
-### Mundo abierto 3D
+### Open-world 3D
 
-No es buen objetivo ahora. Faltan streaming, LODs, gestión de terreno,
-instancing, navegación y herramientas de escena más avanzadas.
+Not a good target right now. We are missing streaming, LODs, terrain
+management, instancing, navigation and more advanced scene tooling.
 
-### FPS moderno
+### Modern FPS
 
-Podemos hacer un shooter compacto u on-rails, pero no conviene prometer un FPS
-moderno. Faltan sombras, colisión 3D integrada, decals, partículas 3D,
-animación avanzada, armas con rigs complejos y postprocesado.
+We can ship a compact or on-rails shooter, but we should not promise a modern
+FPS. We are missing shadows, integrated 3D collision, decals, 3D particles,
+advanced animation, weapons with complex rigs and post-processing.
 
-### Juego 3D realista
+### Realistic 3D game
 
-El renderer es intencionalmente mínimo y diffuse-only. No hay PBR completo,
-normal maps, specular, image-based lighting, shadows ni postprocesado moderno.
+The renderer is intentionally minimal and diffuse-only. There is no full PBR,
+normal maps, specular, image-based lighting, shadows or modern
+post-processing.
 
-### Simulación masiva
+### Massive simulation
 
-Muchos personajes skinned, cientos de props dinámicos o escenas enormes
-requieren instancing, batching, LODs y sistemas de streaming que todavía no
-existen.
+Many skinned characters, hundreds of dynamic props or huge scenes require
+instancing, batching, LODs and streaming systems that do not exist yet.
 
-## Guía de posicionamiento
+## Positioning guide
 
-La promesa correcta no es “Phaser ahora compite con Unity o Unreal”. La promesa
-correcta es:
+The correct promise is not "Phaser now competes with Unity or Unreal". The
+correct promise is:
 
-> Phaser puede crear juegos 3D estilizados, web-first y fáciles de distribuir,
-> usando la ergonomía de Phaser y assets glTF estándar.
+> Phaser can ship stylized, web-first 3D games that are easy to distribute,
+> using Phaser ergonomics and standard glTF assets.
 
-Esto abre un espacio muy concreto:
+This opens a very concrete space:
 
-- Juegos 3D compactos.
-- Personajes estilizados animados.
-- Escenas controladas.
-- Cámaras fijas, follow, orbit o first-person simple.
-- Texturas bakeadas cuando el material necesite más detalle visual.
-- Gameplay arcade, narrativo, táctico o de exploración.
+- Compact 3D games.
+- Stylized animated characters.
+- Controlled scenes.
+- Fixed, follow, orbit or simple first-person cameras.
+- Baked textures when the material needs more visual detail.
+- Arcade, narrative, tactical or exploration gameplay.
 
-## Recomendaciones de producción
+## Production recommendations
 
-Para producir juegos con lo que tenemos hoy:
+To produce games with what we have today:
 
-- Usar glTF para personajes, props y escenas modulares.
-- Bakear iluminación, sombras suaves y detalle visual en `baseColorTexture`
-  cuando el look lo requiera.
-- Preferir `material: 'unlit'` para personajes con iluminación pintada.
-- Usar `lights3d.preset('moody')` o `studio` como punto de partida.
-- Mantener escenas compactas y con draw calls bajos.
-- Diseñar cámaras controladas: fija, follow simple, on-rails, isométrica o
-  primera persona de mapa pequeño.
-- Simular sombras con planos transparentes o texturas, no con shadow maps.
-- Implementar colisiones de gameplay con shapes simples del lado del juego.
+- Use glTF for characters, props and modular scenes.
+- Bake lighting, soft shadows and visual detail into `baseColorTexture` when
+  the look calls for it.
+- Prefer `material: 'unlit'` for characters with painted lighting.
+- Use `lights3d.preset('moody')` or `studio` as a starting point.
+- Keep scenes compact and draw calls low.
+- Design controlled cameras: fixed, simple follow, on-rails, isometric or
+  small-map first person.
+- Fake shadows with transparent planes or textures rather than shadow maps.
+- Implement gameplay collisions with simple shapes on the game side.
 
-## Próximos desbloqueos de alto impacto
+## High-impact next unlocks
 
-Si queremos ampliar el tipo de juegos posibles, estas features darían mucho
-valor:
+If we want to widen the kinds of games that are possible, these features
+would add a lot of value:
 
-- Colisión básica 3D: AABB, sphere, ray vs mesh simple.
-- Billboards / sprites 3D para enemigos, partículas y UI diegética.
-- Instancing o batching para muchos props iguales.
-- Sombras falsas integradas: blob shadow / projected decal simple.
-- Import de escenas glTF con helpers para encontrar nodos por nombre.
-- Materiales adicionales: emissive simple, alpha blend más documentado,
-  normal map si se decide ampliar el modelo de materiales.
+- Basic 3D collision: AABB, sphere, ray vs simple mesh.
+- 3D billboards / sprites for enemies, particles and diegetic UI.
+- Instancing or batching for many identical props.
+- Built-in fake shadows: blob shadow / simple projected decal.
+- glTF scene import with helpers to find nodes by name.
+- Additional materials: simple emissive, better-documented alpha blend,
+  normal maps if we decide to expand the material model.
 
-## Conclusión
+## Conclusion
 
-Con el estado actual ya podemos construir juegos 3D reales si abrazan una
-dirección estilizada y un scope controlado. Los mejores candidatos son horror
-de exploración, dungeon crawlers, arcade 3D compacto, visual novels con
-personajes 3D y plataformas 2.5D. El renderer todavía no está listo para juegos
-3D modernos, mundos abiertos o simulación masiva, pero sí tiene una identidad
-clara y comercializable: 3D mínimo para la web con ergonomía Phaser.
+With the current state we can already build real 3D games as long as they
+embrace a stylized direction and a controlled scope. The best candidates are
+exploration horror, dungeon crawlers, compact 3D arcade, visual novels with
+3D characters and 2.5D platformers. The renderer is not yet ready for modern
+3D games, open worlds or massive simulation, but it does have a clear and
+marketable identity: minimal 3D for the web with Phaser ergonomics.
